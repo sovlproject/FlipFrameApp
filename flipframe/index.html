@@ -1,1 +1,227 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlipFrame: 2D Animation Maker for iPhone and iPad</title>
+<meta name="description" content="A flipbook for your iPhone and iPad. Draw a page, draw the next one, press play. Save your animation as a video or GIF. Free to start.">
+<meta name="theme-color" content="#EC6A2C">
+<meta name="apple-itunes-app" content="app-id=6755107335">
+<link rel="canonical" href="https://firona.app/">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="FlipFrame: a flipbook for your iPhone and iPad">
+<meta property="og:description" content="Draw a page, draw the next one, press play.">
+<meta property="og:url" content="https://firona.app/">
+<meta property="og:image" content="https://firona.app/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Bricolage;src:url(assets/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--orange:#EC6A2C;--ink:#171514;--paper:#F6F4F0;--page:#FFFEF8;--soft:#6A6560;--line:#DFDAD1;--side:max(22px,env(safe-area-inset-left));--wide:1080px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 Bricolage,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,56px);line-height:1.04}
+.wrap{max-width:calc(var(--wide) + 2*var(--side));margin:0 auto;padding:0 var(--side)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+
+/* top */
+.top{background:linear-gradient(var(--orange) 0,var(--orange) calc(100% - 24vw),var(--paper) calc(100% - 24vw));text-align:center}
+.name{display:inline-flex;align-items:center;gap:12px;padding:26px 0 0;font-weight:800;font-size:24px;letter-spacing:-.02em}
+.name img{width:44px;height:44px;border-radius:22.4%;display:block}
+h1{font-size:clamp(46px,8.4vw,96px);line-height:.96;color:var(--page);margin:clamp(36px,6vw,64px) auto 0;max-width:10.5em}
+.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.4;font-weight:500;margin:22px auto 28px;max-width:24em;text-wrap:balance}
+.store{display:inline-flex;align-items:center;gap:13px;background:var(--ink);color:#fff;text-decoration:none;border-radius:16px;padding:12px 24px 12px 20px;text-align:left;transition:transform .15s}
+.store:active{transform:scale(.97)}
+.store svg{width:28px;height:36px;flex:none}
+.store small{display:block;font-size:13px;line-height:1.2;font-weight:500}
+.store b{display:block;font-size:23px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.free{font-size:15px;font-weight:500;margin-top:12px}
+.ipad{position:relative;max-width:900px;margin:clamp(36px,5vw,56px) auto 0;background:#151413;border-radius:clamp(20px,3.6vw,40px);padding:clamp(9px,1.7vw,19px);box-shadow:0 26px 50px -22px rgba(60,28,8,.5)}
+.ipad video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:clamp(12px,2vw,22px);background:var(--orange)}
+.sound{position:absolute;right:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,34px);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(23,21,20,.72);color:#fff;cursor:pointer}
+.sound svg{width:22px;height:22px}
+.sound .on,.sound[aria-pressed=true] .off{display:none}
+.sound[aria-pressed=true] .on{display:block}
+
+/* flip it */
+.flip{padding-top:clamp(72px,11vw,140px);padding-bottom:clamp(64px,10vw,130px);display:grid;gap:36px;align-items:center}
+.flip p{color:var(--soft);font-size:20px;margin-top:14px;max-width:21em}
+.book{position:relative;max-width:600px;width:100%;justify-self:center}
+.sheet{position:relative;aspect-ratio:640/552;border-radius:4px 10px 10px 4px;background:var(--page) url(assets/pages.webp) 0 0/600% 600%;box-shadow:0 1px 0 #e6e1d6,3px 4px 0 -1px #fffdf5,3px 5px 0 -1px #ddd6c8,6px 8px 0 -2px #fffdf5,6px 9px 0 -2px #ddd6c8,0 26px 44px -20px rgba(70,50,30,.38);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sheet:active{cursor:grabbing}
+.book input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:22px 0 0;background:none;cursor:pointer}
+.book input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+.book input::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.book input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--orange);border:0}
+.book input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--orange);border:0}
+
+/* what you can do */
+.can{background:var(--ink);color:var(--page)}
+.can .wrap{padding-top:clamp(72px,10vw,120px);padding-bottom:clamp(72px,10vw,120px)}
+.can ul{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;gap:34px 56px}
+.can h3{font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.can li p{color:#B9B2A9;margin-top:6px;max-width:27em}
+
+/* questions */
+.faq{padding-top:clamp(72px,11vw,130px);padding-bottom:clamp(72px,11vw,130px);display:grid;gap:32px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-weight:650;font-size:20px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--orange);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s;margin-right:4px}
+details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+details p{color:var(--soft);padding:0 40px 22px 0;max-width:36em}
+details p+p{margin-top:-10px}
+details a{color:var(--ink);text-underline-offset:3px}
+
+/* end */
+footer{background:var(--orange);text-align:center}
+footer .wrap{padding-top:clamp(64px,9vw,104px);padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+footer h2{color:var(--page);margin-bottom:28px}
+.mail{margin-top:52px;font-size:19px;font-weight:500}
+.mail a{font-weight:700;text-underline-offset:4px;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:22px;font-weight:500;font-size:16px}
+.links a{text-decoration:none;padding:10px 2px}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.tiny{font-size:14px;margin-top:22px}
+
+@media (min-width:820px){
+ .flip{grid-template-columns:1fr 1.35fr;gap:64px}
+ .book{justify-self:end}
+ .can ul{grid-template-columns:1fr 1fr}
+ .faq{grid-template-columns:1fr 1.7fr;gap:64px}
+}
+@media (min-width:1140px){.top{background:linear-gradient(var(--orange) 0,var(--orange) calc(100% - 280px),var(--paper) calc(100% - 280px))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="name"><img src="assets/icon-192.png" alt="" width="44" height="44">FlipFrame</div>
+    <h1>A flipbook for your iPad and iPhone.</h1>
+    <p class="lead">Draw a page. Draw the next one. Press play.</p>
+    <a class="store" href="https://apps.apple.com/app/id6755107335">
+      <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 21.8-88.5 21.8-14.7 0-51.4-22.2-84.6-21.8-44.1.6-84.6 25.5-107.1 64.3-46 79.1-11.8 196 32.9 260.1 21.9 31.6 48.3 67.3 82.4 66.1 32.5-1.2 44.8-20.9 84.1-20.9 39.1 0 50.8 20.9 84.7 20.2 34.6-.7 57.5-32 79.3-63.6 25.1-36.6 35.3-72.1 35.6-73.9-1.1-.4-68.5-26.3-69.2-104.7zM260.3 98.6c15.5-18.8 26-44.8 23.2-70.7-22.4 1-49.1 14.8-65.2 33.7-14.4 16.8-27.1 43.1-23.7 68.3 25 2 50.2-12.5 65.7-31.3z"/></svg>
+      <span><small>Download on the</small><b>App Store</b></span>
+    </a>
+    <p class="free">Free to start.</p>
+    <div class="ipad">
+      <video id="film" src="assets/flipframe-ipad.mp4" poster="assets/poster.webp" width="1200" height="900" autoplay muted loop playsinline preload="auto" aria-label="FlipFrame on iPad: a drawing of a car is copied, moved a little on each page, then played as an animation"></video>
+      <button class="sound" id="sound" type="button" aria-label="Sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="off" d="M16 9.5l5 5m0-5l-5 5"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap flip">
+    <div>
+      <h2>Go on, flip&nbsp;it.</h2>
+      <p>Drag across the page. It's just 36 drawings, each one a tiny bit different.</p>
+    </div>
+    <div class="book">
+      <div class="sheet" id="sheet" role="img" aria-label="Flipbook page with a cartoon car driving along a road"></div>
+      <input id="page" type="range" min="1" max="36" value="8" aria-label="Page">
+    </div>
+  </section>
+
+  <section class="can">
+    <div class="wrap">
+      <h2>Simple to start. Lots to play with.</h2>
+      <ul>
+        <li><h3>Draw your way</h3><p>Pens, pencils, chalk, ink. Use your finger or an Apple Pencil.</p></li>
+        <li><h3>See where you were</h3><p>Your last drawing shows faintly under the new one, so you know where to go next.</p></li>
+        <li><h3>Add some sound</h3><p>Drop in a song, or record your own voice.</p></li>
+        <li><h3>Show people</h3><p>Save it as a video or a GIF. With Pro, print it and make a real flipbook.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Is it free?</summary><p>Yes. You can draw, animate and save videos for free. Free videos have a small watermark, and you get 3 layers on each frame.</p><p>Pro takes the watermark off and gives you unlimited layers, Auto Trace, printable flipbooks and iCloud sync.</p></details>
+      <details><summary>I've never animated before. Can I do this?</summary><p>Yes. Draw a ball. Add a frame, draw the ball a little lower. Do that a few more times and press play. That's really all it is.</p></details>
+      <details><summary>Do I need an Apple Pencil?</summary><p>No, your finger works fine. If you have an iPad and a Pencil, it's lovely though: press harder and the line gets thicker.</p></details>
+      <details><summary>Which devices does it work on?</summary><p>iPhone and iPad with iOS 18 or iPadOS 18, or newer.</p></details>
+      <details><summary>What can I save my animation as?</summary><p>A video (MP4), a GIF, a picture (PNG), or with Pro a PDF you can print, cut and flip.</p></details>
+      <details><summary>How do I move an animation to another device?</summary><p>Export it as a Project and send yourself the file. On the other device, tap the ••• button on the home screen, then Import Project. With Pro, iCloud sync does it for you.</p></details>
+      <details><summary>How do I cancel Pro?</summary><p>On your iPhone or iPad, open Settings, tap your name, then Subscriptions, then FlipFrame. You keep Pro until the end of the time you paid for.</p></details>
+      <details><summary>Wasn't this called Firona?</summary><p>Yes, same app, new name. Your animations are still there, and your old Firona project files still open.</p></details>
+      <details><summary>Something isn't working</summary><p>Sorry about that. Write to <a href="mailto:support@sovlproject.com">support@sovlproject.com</a> and tell us what happened. A screenshot helps a lot.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>What will you draw first?</h2>
+    <a class="store" href="https://apps.apple.com/app/id6755107335">
+      <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 21.8-88.5 21.8-14.7 0-51.4-22.2-84.6-21.8-44.1.6-84.6 25.5-107.1 64.3-46 79.1-11.8 196 32.9 260.1 21.9 31.6 48.3 67.3 82.4 66.1 32.5-1.2 44.8-20.9 84.1-20.9 39.1 0 50.8 20.9 84.7 20.2 34.6-.7 57.5-32 79.3-63.6 25.1-36.6 35.3-72.1 35.6-73.9-1.1-.4-68.5-26.3-69.2-104.7zM260.3 98.6c15.5-18.8 26-44.8 23.2-70.7-22.4 1-49.1 14.8-65.2 33.7-14.4 16.8-27.1 43.1-23.7 68.3 25 2 50.2-12.5 65.7-31.3z"/></svg>
+      <span><small>Download on the</small><b>App Store</b></span>
+    </a>
+    <p class="mail">Need a hand? <a href="mailto:support@sovlproject.com">support@sovlproject.com</a></p>
+    <nav class="links" aria-label="Links">
+      <a href="https://www.instagram.com/flipframe_app/">Instagram</a>
+      <a href="https://www.tiktok.com/@flipframe_app">TikTok</a>
+      <a href="https://x.com/flipframe_app">X</a>
+      <a href="https://www.facebook.com/profile.php?id=61585469415674">Facebook</a>
+      <a href="/privacy-policy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+    <p class="tiny">&copy; 2026 FlipFrame</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the film: plays by itself without sound; shows normal controls if the phone won't allow that
+  var film = document.getElementById('film'), sound = document.getElementById('sound');
+  function manual(){ film.controls = true; sound.hidden = true; sound.style.display = 'none'; }
+  if (calm) { film.autoplay = false; film.pause(); manual(); }
+  else { var p = film.play(); if (p && p.catch) p.catch(function(e){ if (e.name === 'NotAllowedError') manual(); }); }
+  sound.onclick = function(){
+    film.muted = !film.muted;
+    if (!film.muted) { film.currentTime = 0; film.play(); }
+    sound.setAttribute('aria-pressed', String(!film.muted));
+  };
+
+  // the flipbook: 36 pages in one picture, 6 across and 6 down
+  var sheet = document.getElementById('sheet'), page = document.getElementById('page'), N = 36, touched = false, timer;
+  function show(n){
+    n = Math.max(1, Math.min(N, Math.round(n))); page.value = n; var i = n - 1;
+    sheet.style.backgroundPosition = (i % 6) * 20 + '% ' + Math.floor(i / 6) * 20 + '%';
+  }
+  function stop(){ touched = true; clearInterval(timer); }
+  page.addEventListener('input', function(){ stop(); show(+page.value); });
+  var from = null;
+  sheet.addEventListener('pointerdown', function(e){ stop(); from = {x: e.clientX, n: +page.value}; sheet.setPointerCapture(e.pointerId); });
+  sheet.addEventListener('pointermove', function(e){ if (from) show(from.n + (e.clientX - from.x) / sheet.clientWidth * N); });
+  ['pointerup','pointercancel'].forEach(function(t){ sheet.addEventListener(t, function(){ from = null; }); });
+  show(8);
+
+  // flips through once by itself the first time you see it
+  if (!calm && 'IntersectionObserver' in window) {
+    var eye = new IntersectionObserver(function(seen){
+      if (!seen[0].isIntersecting) return; eye.disconnect(); if (touched) return;
+      var n = 1; show(1);
+      timer = setInterval(function(){ n++; show(n); if (n >= N) clearInterval(timer); }, 83);
+    }, {threshold: .7});
+    eye.observe(sheet);
+  }
+})();
+</script>
+</body>
+</html>

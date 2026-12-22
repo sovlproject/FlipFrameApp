@@ -1,150 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Firona: 2D Animation Maker | Hand-Drawn Flipbooks</title>
-    <meta name="description" content="The professional 2D animation maker for iPhone and iPad. Create hand-drawn flipbooks, animate frame-by-frame, and export MP4 videos.">
-    <meta name="keywords" content="2d animation maker, animation app, flipbook maker, draw cartoons, frame by frame animation">
-
-    <link rel="icon" type="image/png" sizes="48x48" href="favicon_firona.png">
-    <link rel="shortcut icon" href="android192.png" type="image/png">
-    <link rel="icon" type="image/png" sizes="192x192" href="android192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="firona_app_icon.jpg">
-    <link rel="apple-touch-icon" sizes="1024x1024" href="firona_app_icon.jpg">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .handwritten { font-family: 'Architects Daughter', cursive; }
-        
-        /* Animation Grid Background */
-        .grid-bg {
-            background-color: #ffffff;
-            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-
-        .sketch-border {
-            border: 2px solid #ffffff;
-            border-radius: 60%;
-        }
-        .ios-icon {
-            border-radius: 22%;
-        }
-
-        .app-store-btn {
-            background-color: #000;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none;
-            transition: transform 0.2s ease;
-        }
-        .app-store-btn:hover { transform: scale(1.02); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sovl Project: apps for iPhone and iPad</title>
+<meta name="description" content="Sovl Project makes small, simple apps for iPhone and iPad: FlipFrame for hand-drawn animation, and DualTune for playing two sounds at once.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="canonical" href="https://sovlproject.com/">
+<link rel="icon" type="image/png" href="home/favicon.png">
+<link rel="apple-touch-icon" href="home/touch-icon.png">
+<link rel="preload" href="home/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sovl Project">
+<meta property="og:description" content="We make apps for iPhone and iPad.">
+<meta property="og:url" content="https://sovlproject.com/">
+<meta property="og:image" content="https://sovlproject.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Bricolage;src:url(home/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--ink:#171514;--paper:#F6F4F0;--soft:#625D58;--side:max(20px,env(safe-area-inset-left))}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 Bricolage,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+a{color:inherit}
+.wrap{max-width:calc(1240px + 2*var(--side));margin:0 auto;padding:0 var(--side)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+header.wrap{padding-top:28px}
+.name{font-weight:800;font-size:22px;letter-spacing:-.02em}
+h1{font-size:clamp(44px,8vw,104px);line-height:.96;font-weight:800;letter-spacing:-.035em;max-width:9em;margin-top:clamp(56px,9vw,120px);text-wrap:balance}
+.lead{font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--soft);margin:20px 0 clamp(44px,6vw,76px)}
+.apps{display:grid;gap:20px}
+.app{position:relative;display:flex;flex-direction:column;border-radius:32px;overflow:hidden;min-height:600px}
+.flipframe{background:#EC6A2C}
+.dualtune{background:linear-gradient(135deg,#BDBAB9,#DEC9C9)}
+.words{padding:clamp(26px,3vw,40px);position:relative;z-index:1}
+.id{display:flex;align-items:center;gap:14px}
+.id img{width:60px;height:60px;border-radius:22.4%;display:block;box-shadow:0 0 0 1px rgba(23,21,20,.08)}
+h2{font-size:clamp(32px,3.6vw,44px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.words p{font-size:21px;line-height:1.35;font-weight:500;margin-top:18px;max-width:19em}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s}
+.go a:active{transform:scale(.97)}
+.go a:first-child{background:var(--ink);color:#fff}
+.go a+a{box-shadow:inset 0 0 0 2px var(--ink)}
+.art{position:relative;flex:1;min-height:270px;margin-top:auto}
+.sheet{position:absolute;left:50%;top:14px;width:min(78%,400px);aspect-ratio:640/552;transform:translateX(-50%) rotate(-3deg);border-radius:4px 10px 10px 4px;background:#FFFEF8 url(home/pages.webp) 20% 20%/600% 600%;box-shadow:4px 5px 0 -1px #fffdf5,4px 6px 0 -1px #ddcdb4,8px 10px 0 -2px #fffdf5,8px 11px 0 -2px #ddcdb4,0 26px 40px -14px rgba(90,34,4,.5)}
+.disc{position:absolute;top:14px;width:min(70%,400px);height:auto;filter:drop-shadow(0 18px 18px rgba(50,30,40,.3));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.disc.a{left:-9%}
+.disc.b{right:-9%;top:44px}
+footer.wrap{padding-top:clamp(72px,10vw,130px);padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+footer h2{font-size:clamp(25px,6.6vw,60px)}
+footer h2 a{text-decoration-thickness:3px;text-underline-offset:7px}
+footer p{color:var(--soft);font-size:20px;margin-bottom:12px}
+.links{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:clamp(48px,7vw,84px);font-size:16px;font-weight:500}
+.links a,.links span{padding:10px 0;text-decoration:none}
+.links span{color:var(--soft)}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover){.dualtune:hover .a{transform:translateX(-5%)}.dualtune:hover .b{transform:translateX(5%)}}
+@media (min-width:860px){.apps{grid-template-columns:1fr 1fr}.app{min-height:680px}.links span{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body class="grid-bg text-gray-900">
+<body>
 
-<section class="py-16">
-    <div class="container mx-auto px-6 text-center">
-        <div class="relative inline-block">
-           <img src="firona_app_icon.jpg" alt="Firona Icon" class="mx-auto w-32 h-32 shadow-xl mb-6 ios-icon">
-           
-        </div>
-        
-        <h1 class="text-6xl font-black mb-4 tracking-tighter uppercase">FIRONA</h1>
-       <!-- <p class="text-xl handwritten text-gray-600 mb-8 italic">Sketch. Animate. Export.</p>-->
+<header class="wrap">
+  <div class="name">Sovl Project</div>
+  <h1>We make apps for iPhone and iPad.</h1>
+  <p class="lead">Small ones, simple and fun to use.</p>
+</header>
 
-        <a href="https://apps.apple.com/app/id6755107335" class="app-store-btn shadow-2xl">
-            <svg class="w-8 h-8 mr-3" viewBox="0 0 384 512" fill="currentColor">
-                <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 21.8-88.5 21.8-14.7 0-51.4-22.2-84.6-21.8-44.1.6-84.6 25.5-107.1 64.3-46 79.1-11.8 196 32.9 260.1 21.9 31.6 48.3 67.3 82.4 66.1 32.5-1.2 44.8-20.9 84.1-20.9 39.1 0 50.8 20.9 84.7 20.2 34.6-.7 57.5-32 79.3-63.6 25.1-36.6 35.3-72.1 35.6-73.9-1.1-.4-68.5-26.3-69.2-104.7zM260.3 98.6c15.5-18.8 26-44.8 23.2-70.7-22.4 1-49.1 14.8-65.2 33.7-14.4 16.8-27.1 43.1-23.7 68.3 25 2 50.2-12.5 65.7-31.3z"/>
-            </svg>
-            <div class="text-left">
-                <div class="text-xs">Download on the</div>
-                <div class="text-xl font-bold leading-none">App Store</div>
-            </div>
-        </a>
+<main class="wrap apps">
+  <article class="app flipframe">
+    <div class="words">
+      <div class="id"><img src="home/flipframe.png" alt="" width="60" height="60"><h2>FlipFrame</h2></div>
+      <p>Make your drawings move. Draw a page, draw the next one, press play.</p>
+      <div class="go"><a href="https://sovlproject.com/flipframe" aria-label="See FlipFrame">See the app</a><a href="https://apps.apple.com/app/id6755107335" aria-label="FlipFrame on the App Store">App Store</a></div>
     </div>
-</section>
+    <div class="art" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
+  </article>
 
-<section class="py-12 px-6">
-    <div class="container mx-auto">
-        <h2 class="text-3xl font-bold mb-10 text-center handwritten">App Preview</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-white p-4">
-                
-                <img src="Firona_1.png"  class="w-full h-auto rounded">
-            </div>
-            <div class="bg-white p-4">
-                
-                <img src="Firona_2.png" class="w-full h-auto rounded">
-            </div>
-            <div class="bg-white p-4">
-                <img src="Firona_3.png" class="w-full h-auto rounded">
-            </div>
-           
-        </div>
+  <article class="app dualtune">
+    <div class="words">
+      <div class="id"><img src="home/dualtune.png" alt="" width="60" height="60"><h2>DualTune</h2></div>
+      <p>Play two sounds at once. Rain with your audiobook, or anything you like.</p>
+      <div class="go"><a href="https://sovlproject.com/dualtune" aria-label="See DualTune">See the app</a><a href="https://apps.apple.com/app/id6742791915" aria-label="DualTune on the App Store">App Store</a></div>
     </div>
-</section>
+    <div class="art" aria-hidden="true"><img class="disc a" src="home/record.webp" alt=""><img class="disc b" src="home/record.webp" alt=""></div>
+  </article>
+</main>
 
-<section class="py-20 bg-black text-white">
-    <div class="container mx-auto px-6 max-w-3xl">
-        <h2 class="text-4xl font-bold mb-12 text-center handwritten">F.A.Q.</h2>
-        <div class="space-y-6">
-            <details class="group border-b border-gray-700 pb-4">
-                <summary class="text-xl font-bold cursor-pointer list-none flex justify-between items-center group-open:text-yellow-400">
-                    How do I import an animation?
-                    <span class="text-2xl group-open:rotate-180 transition-transform">+</span>
-                </summary>
-                <p class="mt-4 text-gray-400 leading-relaxed">
-                    Open Firona and go to the Projects screen. Tap <strong>Import Project</strong>, 
-                    then select a Firona project file from Files or iCloud Drive. 
-                    The project will be added with all animation frames and timing preserved.
-                </p>
-            </details>
-            
-            <details class="group border-b border-gray-700 pb-4">
-                <summary class="text-xl font-bold cursor-pointer list-none flex justify-between items-center group-open:text-yellow-400">
-                    Which devices are supported?
-                    <span class="text-2xl group-open:rotate-180 transition-transform">+</span>
-                </summary>
-                <p class="mt-4 text-gray-400 leading-relaxed">Firona is optimized for iPhone and iPad. Apple Pencil is highly recommended for professional frame-by-frame drawing.</p>
-            </details>
-
-            <details class="group border-b border-gray-700 pb-4">
-                <summary class="text-xl font-bold cursor-pointer list-none flex justify-between items-center group-open:text-yellow-400">
-                    What export formats are supported?
-                    <span class="text-2xl group-open:rotate-180 transition-transform">+</span>
-                </summary>
-                <p class="mt-4 text-gray-400 leading-relaxed">Export your work as high-quality <strong>MP4 Video</strong>, <strong>Animated GIFs</strong>, individual frames as PNG, or a <strong>Printable Flipbook (PDF)</strong>.</p>
-            </details>
-        </div>
-    </div>
-</section>
-
-<footer class="py-16 bg-white border-t-4 border-black">
-    <div class="container mx-auto px-6 text-center">
-        <h3 class="text-2xl font-bold mb-6 italic handwritten">Contact</h3>
-        
-        <div class="flex justify-center space-x-8 mb-10">
-            <a href="https://www.instagram.com/firona.app" class="hover:text-pink-600 transition-colors">
-                <span class="font-bold border-b-2 border-black">Instagram</span>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61585469415674" class="hover:text-blue-600 transition-colors">
-                <span class="font-bold border-b-2 border-black">Facebook</span>
-            </a>
-            <a href="mailto:contact@firona.app" class="hover:text-green-600 transition-colors">
-                <span class="font-bold border-b-2 border-black">Email Support</span>
-            </a>
-        </div>
-
-        <p class="text-sm text-gray-500">&copy; 2026 Firona: 2D Animation Maker</p>
-    </div>
+<footer class="wrap">
+  <p>Questions, ideas, or just want to say hi?</p>
+  <h2><a href="mailto:support@sovlproject.com">support@sovlproject.com</a></h2>
+  <nav class="links" aria-label="Links">
+    <a href="https://sovlproject.com/flipframe">FlipFrame</a>
+    <a href="https://sovlproject.com/dualtune">DualTune</a>
+    <a href="https://sovlproject.com/privacy-policy/">FlipFrame Privacy</a>
+    <a href="https://sovlproject.com/terms/">FlipFrame Terms</a>
+    <span>&copy; 2026 Sovl Project</span>
+  </nav>
 </footer>
 
+<script>
+// the little flipbook: plays while you can see it, with a short rest at the end
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var sheet = document.getElementById('sheet'), n = 7, wait = 0, timer;
+  function step(){
+    if (wait > 0) { wait--; return; }
+    n++; if (n > 35) { n = 0; }
+    sheet.style.backgroundPosition = (n % 6) * 20 + '% ' + Math.floor(n / 6) * 20 + '%';
+    if (n === 35) wait = 14;
+  }
+  new IntersectionObserver(function(e){
+    clearInterval(timer); if (e[0].isIntersecting) timer = setInterval(step, 90);
+  }).observe(sheet);
+})();
+</script>
 </body>
 </html>
